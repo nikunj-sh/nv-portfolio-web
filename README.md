@@ -1,7 +1,7 @@
 # nv-portfolio-web
 
 Personal website of **Nikunj Vasava**, built with the [Zola](https://www.getzola.org/)
-static site generator. Minimal, fast, and inspired by the bearblog aesthetic
+static site generator. Minimal, fast, and inspired by the bearblog aesthetic.
 
 ## Getting started
 
