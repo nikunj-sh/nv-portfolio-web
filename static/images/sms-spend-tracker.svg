@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">SMS spend tracker data flow</title>
+  <desc id="desc">A bank SMS is filtered on Android, sent through Cloudflare to a webhook in a Talos Kubernetes cluster, parsed, stored in SQLite, and categorised. Unknown merchants prompt for a Telegram reply. Telegram questions are answered from the ledger.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#536579"/></marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #172b3a; }
+      .title { font-size: 25px; font-weight: 700; }
+      .label { font-size: 16px; font-weight: 650; }
+      .small { font-size: 14px; }
+      .card { fill: #fff; stroke: #9aabba; stroke-width: 2; rx: 12; }
+      .infra { fill: #edf5fb; stroke: #83a7c1; }
+      .logic { fill: #f5f1ff; stroke: #9d8dc4; }
+      .telegram { fill: #eef8f3; stroke: #78a98d; }
+      .arrow { fill: none; stroke: #536579; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1400" height="760" fill="#f8fafc" rx="18"/>
+  <text x="40" y="48" class="title">SMS spend tracker</text>
+
+  <rect x="580" y="78" width="782" height="476" rx="18" fill="#f1f6fa" stroke="#63819a" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <rect x="600" y="64" width="310" height="30" fill="#f8fafc"/>
+  <text x="610" y="86" class="label">Talos Kubernetes cluster on Proxmox</text>
+
+  <rect x="52" y="220" width="140" height="86" class="card"/>
+  <text x="122" y="251" text-anchor="middle" class="label"><tspan x="122">Bank SMS on</tspan><tspan x="122" dy="22">Android phone</tspan></text>
+  <rect x="225" y="220" width="145" height="86" class="card"/>
+  <text x="297" y="249" text-anchor="middle" class="label"><tspan x="297">MacroDroid</tspan><tspan x="297" dy="22" class="small">regex filter</tspan></text>
+  <path d="M192 263H225" class="arrow"/>
+  <text x="207" y="248" text-anchor="middle" class="small">HTTPS POST</text>
+
+  <rect x="410" y="220" width="150" height="86" class="card infra"/>
+  <text x="485" y="250" text-anchor="middle" class="label"><tspan x="485">Cloudflare edge</tspan><tspan x="485" dy="22" class="small">Access service token</tspan></text>
+  <path d="M370 263H410" class="arrow"/>
+  <rect x="600" y="220" width="155" height="86" class="card infra"/>
+  <text x="677" y="248" text-anchor="middle" class="label"><tspan x="677">Cloudflare Tunnel</tspan><tspan x="677" dy="22" class="small">cloudflared pods</tspan></text>
+  <path d="M560 263H600" class="arrow"/>
+  <rect x="795" y="220" width="130" height="86" class="card logic"/>
+  <text x="860" y="251" text-anchor="middle" class="label"><tspan x="860">Hermes</tspan><tspan x="860" dy="22">webhook</tspan></text>
+  <path d="M755 263H795" class="arrow"/>
+  <rect x="965" y="208" width="175" height="110" class="card logic"/>
+  <text x="1052" y="235" text-anchor="middle" class="label"><tspan x="1052">SMS parser script</tspan><tspan x="1052" dy="22" class="small">drops OTPs; extracts</tspan><tspan x="1052" dy="19" class="small">amount, merchant, account,</tspan><tspan x="1052" dy="19" class="small">debit or credit</tspan></text>
+  <path d="M925 263H965" class="arrow"/>
+  <rect x="1180" y="220" width="155" height="86" class="card infra"/>
+  <text x="1257" y="250" text-anchor="middle" class="label"><tspan x="1257">SQLite ledger</tspan><tspan x="1257" dy="22" class="small">Longhorn volume</tspan></text>
+  <path d="M1140 263H1180" class="arrow"/>
+
+  <rect x="785" y="390" width="205" height="86" class="card logic"/>
+  <text x="887" y="421" text-anchor="middle" class="label"><tspan x="887">Category rules</tspan><tspan x="887" dy="22" class="small">credits: Income / Refunds</tspan></text>
+  <path d="M1257 306V347H887V390" class="arrow"/>
+  <rect x="1040" y="370" width="145" height="76" class="card"/>
+  <text x="1112" y="401" text-anchor="middle" class="label"><tspan x="1112">Known merchant</tspan><tspan x="1112" dy="20" class="small">filed silently</tspan></text>
+  <path d="M990 414H1040" class="arrow"/>
+  <rect x="1205" y="370" width="140" height="76" class="card telegram"/>
+  <text x="1275" y="399" text-anchor="middle" class="label"><tspan x="1275">Unknown merchant</tspan><tspan x="1275" dy="20" class="small">ask on Telegram</tspan></text>
+  <path d="M990 438H1205" class="arrow"/>
+  <path d="M1275 446V500H887V476" class="arrow"/>
+  <text x="1080" y="522" text-anchor="middle" class="small">my reply saves a new rule</text>
+  <text x="68" y="510" class="small">Transfers are excluded from spend totals.</text>
+
+  <rect x="52" y="615" width="155" height="76" class="card telegram"/>
+  <text x="129" y="644" text-anchor="middle" class="label"><tspan x="129">Me on Telegram</tspan><tspan x="129" dy="20" class="small">“spend on food?”</tspan></text>
+  <rect x="285" y="615" width="145" height="76" class="card logic"/>
+  <text x="357" y="644" text-anchor="middle" class="label"><tspan x="357">Hermes agent</tspan><tspan x="357" dy="20" class="small">spend-ledger skill</tspan></text>
+  <rect x="515" y="615" width="155" height="76" class="card infra"/>
+  <text x="592" y="644" text-anchor="middle" class="label"><tspan x="592">SQLite ledger</tspan><tspan x="592" dy="20" class="small">query transactions</tspan></text>
+  <rect x="755" y="615" width="155" height="76" class="card telegram"/>
+  <text x="832" y="644" text-anchor="middle" class="label"><tspan x="832">Answer on</tspan><tspan x="832" dy="20">Telegram</tspan></text>
+  <path d="M207 653H285" class="arrow"/><path d="M430 653H515" class="arrow"/><path d="M670 653H755" class="arrow"/>
+</svg>

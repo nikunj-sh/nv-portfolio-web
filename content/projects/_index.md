@@ -15,6 +15,12 @@ render = true
 [extra]
 
 [[extra.projects]]
+name = "SMS Spend Tracker"
+description = "Bank SMS → Kubernetes → auto-categorised spend ledger, with Telegram prompts for new merchants."
+url = "/posts/sms-spend-tracker/"
+tech = "Kubernetes · Cloudflare Tunnel · Python · SQLite · Telegram"
+
+[[extra.projects]]
 name = "My First Project"
 description = "A short description of what this project does and why it exists."
 url = "https://example.com"
